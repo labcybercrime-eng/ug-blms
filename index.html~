@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>UG-BLMS | Business Licence Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">UG</div>
+      <div>
+        <h2>UG-BLMS</h2>
+        <small>Uasin Gishu County</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav>
+      <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+      <a href="#businesses" class="nav-link" data-page="businesses">▣ Businesses</a>
+      <a href="#licences" class="nav-link" data-page="licences">▤ Licences</a>
+      <a href="#payments" class="nav-link" data-page="payments">▣ Payments</a>
+      <a href="#inspections" class="nav-link" data-page="inspections">⌕ Inspections</a>
+      <a href="#locations" class="nav-link" data-page="locations">⌖ Locations</a>
+      <a href="#reports" class="nav-link" data-page="reports">▥ Reports</a>
+      <a href="#users" class="nav-link" data-page="users">♙ Officers</a>
+      <a href="#settings" class="nav-link" data-page="settings">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <small>DEMO PROTOTYPE</small>
+      <p>County Business Regulation System</p>
+      <span>Version 1.0</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+      <div>
+        <h3 id="pageTitle">County Dashboard</h3>
+        <small>Business Licence Management System</small>
+      </div>
+
+      <div class="topbar-right">
+        <span class="demo-tag">DEMO MODE</span>
+        <div class="user-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div id="databaseStatus">
+        Preparing database connection...
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+
+        <div class="welcome">
+          <div>
+            <h2>County Business Overview</h2>
+            <p>Monitor business registration, licence renewals and compliance across Uasin Gishu County.</p>
+          </div>
+          <button class="primary-btn" data-go="businesses">+ Register Business</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Businesses</span>
+            <h2 id="totalBusinesses">0</h2>
+            <small>Registered demo records</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Active Licences</span>
+            <h2 id="activeLicences">0</h2>
+            <small>Currently active in demo</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Expired Licences</span>
+            <h2 id="expiredLicences">0</h2>
+            <small>Require renewal review</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Unpaid / Balance</span>
+            <h2 id="unpaidLicences">0</h2>
+            <small>Payment review required</small>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="panel">
+            <div class="panel-heading">
+              <h3>Recent Business Records</h3>
+              <button class="text-btn" data-go="businesses">View all</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Business</th>
+                    <th>Licence No.</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardBusinessTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Licence Compliance</h3>
+            <div id="complianceOverview"></div>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <h3>County Coverage</h3>
+          <p>Business records by sub-county.</p>
+          <div id="locationOverview" class="location-grid"></div>
+        </div>
+
+      </section>
+
+      <!-- BUSINESSES -->
+      <section class="page" id="businesses">
+
+        <div class="section-heading">
+          <div>
+            <h2>Business Register</h2>
+            <p>Register and manage business records.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Register New Business</h3>
+
+          <form id="businessForm">
+
+            <div class="form-grid">
+
+              <label>
+                Business Name
+                <input type="text" id="businessName" required placeholder="Enter business name">
+              </label>
+
+              <label>
+                Business Owner
+                <input type="text" id="businessOwner" required placeholder="Owner's full name">
+              </label>
+
+              <label>
+                Phone Number
+                <input type="tel" id="businessPhone" placeholder="07XXXXXXXX">
+              </label>
+
+              <label>
+                Licence Number
+                <input type="text" id="licenceNumber" required placeholder="UG-LIC-0001">
+              </label>
+
+              <label>
+                Business Category
+                <select id="businessCategory" required>
+                  <option value="">Select category</option>
+                  <option>Retail Shop</option>
+                  <option>Wholesale</option>
+                  <option>Restaurant</option>
+                  <option>Hotel</option>
+                  <option>Hardware</option>
+                  <option>Salon and Barber</option>
+                  <option>Transport</option>
+                  <option>Manufacturing</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label>
+                Sub-County
+                <select id="businessSubcounty" required>
+                  <option value="">Select sub-county</option>
+                  <option>Ainabkoi</option>
+                  <option>Kapseret</option>
+                  <option>Kesses</option>
+                  <option>Moiben</option>
+                  <option>Soy</option>
+                  <option>Turbo</option>
+                </select>
+              </label>
+
+              <label>
+                Ward
+                <input type="text" id="businessWard" placeholder="Enter ward">
+              </label>
+
+              <label>
+                Physical Location
+                <input type="text" id="businessLocation" placeholder="Street, market or building">
+              </label>
+
+              <label>
+                Annual Licence Fee (KES)
+                <input type="number" id="annualFee" min="0" required>
+              </label>
+
+              <label>
+                Licence Expiry Date
+                <input type="date" id="expiryDate" required>
+              </label>
+
+            </div>
+
+            <button type="submit" class="primary-btn">Save Business Record</button>
+
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Registered Businesses</h3>
+            <button class="secondary-btn" id="exportBusinesses">Export CSV</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business Name</th>
+                  <th>Licence Number</th>
+                  <th>Owner</th>
+                  <th>Sub-County</th>
+                  <th>Annual Fee</th>
+                  <th>Expiry</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="businessTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- LICENCES -->
+      <section class="page" id="licences">
+        <div class="section-heading">
+          <div>
+            <h2>Licence Management</h2>
+            <p>Monitor licence validity and renewal requirements.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Licence Number</th>
+                  <th>Expiry Date</th>
+                  <th>Annual Fee</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="licenceTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="page" id="payments">
+        <div class="section-heading">
+          <div>
+            <h2>Payment Management</h2>
+            <p>Record and review business licence payments.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Record Payment</h3>
+
+          <form id="paymentForm">
+            <div class="form-grid">
+              <label>
+                Licence Number
+                <input id="paymentLicence" required placeholder="Enter licence number">
+              </label>
+
+              <label>
+                Amount (KES)
+                <input id="paymentAmount" type="number" min="1" required>
+              </label>
+
+              <label>
+                Payment Reference
+                <input id="paymentReference" required placeholder="Receipt or transaction reference">
+              </label>
+
+              <label>
+                Payment Method
+                <select id="paymentMethod" required>
+                  <option value="">Select method</option>
+                  <option>M-Pesa</option>
+                  <option>Bank</option>
+                  <option>County Revenue Office</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="primary-btn" type="submit">Save Payment Record</button>
+          </form>
+
+          <p class="notice">
+            Demo only: recording a payment here does not verify receipt of funds.
+            Official verification must come from an authorized county revenue source.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Payment Records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Reference</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Date</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody id="paymentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSPECTIONS -->
+      <section class="page" id="inspections">
+        <div class="section-heading">
+          <div>
+            <h2>Field Inspections</h2>
+            <p>Record business inspection findings.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>New Inspection</h3>
+
+          <form id="inspectionForm">
+            <div class="form-grid">
+              <label>
+                Licence Number
+                <input id="inspectionLicence" required placeholder="Enter licence number">
+              </label>
+
+              <label>
+                Inspection Date
+                <input id="inspectionDate" type="date" required>
+              </label>
+
+              <label>
+                Compliance Status
+                <select id="inspectionStatus" required>
+                  <option value="">Select status</option>
+                  <option>Compliant</option>
+                  <option>Expired</option>
+                  <option>Payment Review</option>
+                  <option>Unverified</option>
+                  <option>Disputed</option>
+                </select>
+              </label>
+
+              <label>
+                Inspection Location
+                <input id="inspectionLocation" placeholder="Business location">
+              </label>
+            </div>
+
+            <label>
+              Inspection Findings
+              <textarea id="inspectionFindings" rows="4" placeholder="Enter findings..." required></textarea>
+            </label>
+
+            <button type="submit" class="primary-btn">Save Inspection</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Inspection History</h3>
+          <div id="inspectionList"></div>
+        </div>
+      </section>
+
+      <!-- LOCATIONS -->
+      <section class="page" id="locations">
+        <div class="section-heading">
+          <div>
+            <h2>County Locations</h2>
+            <p>Business distribution across Uasin Gishu sub-counties.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="allLocations" class="location-grid"></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="reports">
+        <div class="section-heading">
+          <div>
+            <h2>Reports and Analytics</h2>
+            <p>Generate business and licence compliance summaries.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Annual Fees</span>
+            <h2 id="reportFees">KES 0</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>Recorded Payments</span>
+            <h2 id="reportPayments">KES 0</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>Outstanding Balance</span>
+            <h2 id="reportBalance">KES 0</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Download Reports</h3>
+          <button class="primary-btn" id="exportReport">Download Business Report (CSV)</button>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="page" id="users">
+        <div class="section-heading">
+          <div>
+            <h2>County Officers</h2>
+            <p>Staff access and responsibilities.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>System Roles</h3>
+          <ul>
+            <li>Super Administrator — system administration.</li>
+            <li>Revenue Officer — payment records and verification.</li>
+            <li>Licensing Officer — business and licence records.</li>
+            <li>Field Inspector — field inspections.</li>
+            <li>Auditor — authorized audit and reporting access.</li>
+          </ul>
+          <p class="notice">Officer accounts and permissions must be assigned securely by an authorized administrator.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="settings">
+        <div class="section-heading">
+          <div>
+            <h2>System Settings</h2>
+            <p>UG-BLMS configuration and information.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>System Information</h3>
+          <p><strong>System:</strong> Uasin Gishu Business Licence Management System</p>
+          <p><strong>Coverage:</strong> Uasin Gishu County, Kenya</p>
+          <p><strong>Mode:</strong> Demonstration Prototype</p>
+          <p><strong>Database:</strong> Supabase integration in progress</p>
+          <p><strong>Version:</strong> 1.0</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        UG-BLMS Prototype | Uasin Gishu County | Demonstration data only
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/db.js"></script>
+
+</body>
+</html>
