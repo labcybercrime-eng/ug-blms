@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Uasin Gishu Business Licence Management System",
+  "short_name": "UG-BLMS",
+  "description": "Business licence management platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#102b46",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "icons/ug-blms.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

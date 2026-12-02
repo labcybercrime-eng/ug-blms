@@ -6,7 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b46">
   <title>UG-BLMS | Business Licence Management</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/ug-blms.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UG-BLMS">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -36,7 +40,7 @@
     </nav>
 
     <div class="sidebar-footer">
-      <small>DEMO PROTOTYPE</small>
+      <small>COUNTY-WIDE PROTOTYPE</small>
       <p>County Business Regulation System</p>
       <span>Version 1.0</span>
     </div>
@@ -468,14 +472,14 @@
           <h3>System Information</h3>
           <p><strong>System:</strong> Uasin Gishu Business Licence Management System</p>
           <p><strong>Coverage:</strong> Uasin Gishu County, Kenya</p>
-          <p><strong>Mode:</strong> Demonstration Prototype</p>
-          <p><strong>Database:</strong> Supabase integration in progress</p>
+          <p><strong>Mode:</strong> County-wide Prototype</p>
+          <p><strong>Database:</strong> Supabase database connected</p>
           <p><strong>Version:</strong> 1.0</p>
         </div>
       </section>
 
       <footer class="footer">
-        UG-BLMS Prototype | Uasin Gishu County | Demonstration data only
+        UG-BLMS Prototype | Uasin Gishu County | Prototype system
       </footer>
 
     </div>
@@ -486,6 +490,16 @@
 <script src="config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/db.js"></script>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("App installation support:", error));
+  });
+}
+</script>
 
 </body>
 </html>
