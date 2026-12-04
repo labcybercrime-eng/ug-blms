@@ -86,17 +86,20 @@
   const permissions = {
     super_admin: [
       "dashboard", "businesses", "licences", "payments",
-      "inspections", "locations", "reports", "users", "settings"
+      "inspections", "locations", "reports", "users", "settings",
+      "qrscanner"
     ],
     revenue_officer: ["dashboard", "payments", "reports"],
     licensing_officer: [
       "dashboard", "businesses", "licences",
-      "inspections", "locations", "reports"
+      "inspections", "locations", "reports", "qrscanner"
     ],
-    field_inspector: ["dashboard", "inspections", "locations"],
+    field_inspector: [
+      "dashboard", "inspections", "locations", "qrscanner"
+    ],
     auditor: [
       "dashboard", "businesses", "licences",
-      "payments", "inspections", "reports"
+      "payments", "inspections", "reports", "qrscanner"
     ]
   };
 

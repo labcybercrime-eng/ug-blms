@@ -31,6 +31,7 @@
       <a href="#dashboard" class="nav-link active" data-page="dashboard">▦ Dashboard</a>
       <a href="#businesses" class="nav-link" data-page="businesses">▣ Businesses</a>
       <a href="#licences" class="nav-link" data-page="licences">▤ Licences</a>
+      <a href="#qrscanner" class="nav-link" data-page="qrscanner">▦ QR Scanner</a>
       <a href="#payments" class="nav-link" data-page="payments">▣ Payments</a>
       <a href="#inspections" class="nav-link" data-page="inspections">⌕ Inspections</a>
       <a href="#locations" class="nav-link" data-page="locations">⌖ Locations</a>
@@ -224,6 +225,37 @@
             <button class="secondary-btn" id="exportBusinesses">Export CSV</button>
           </div>
 
+          <div class="business-filters">
+            <input type="search" id="businessSearch"
+              placeholder="Search business, owner or licence number">
+
+            <select id="businessSubcountyFilter">
+              <option value="">All Sub-Counties</option>
+              <option>Ainabkoi</option>
+              <option>Kapseret</option>
+              <option>Kesses</option>
+              <option>Moiben</option>
+              <option>Soy</option>
+              <option>Turbo</option>
+            </select>
+
+            <select id="businessStatusFilter">
+              <option value="">All Statuses</option>
+              <option>Active</option>
+              <option>Expired</option>
+              <option>Unpaid</option>
+              <option>Pending Verification</option>
+              <option>Disputed</option>
+              <option>Inactive</option>
+            </select>
+
+            <button type="button" class="secondary-btn" id="resetBusinessFilters">
+              Reset Filters
+            </button>
+
+            <p id="businessResultCount">Showing all businesses</p>
+          </div>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -263,10 +295,46 @@
                   <th>Annual Fee</th>
                   <th>Payment</th>
                   <th>Status</th>
+                  <th>Digital Licence</th>
                 </tr>
               </thead>
               <tbody id="licenceTable"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- QR LICENCE SCANNER -->
+      <section class="page" id="qrscanner">
+        <div class="section-heading">
+          <div>
+            <h2>QR Licence Scanner</h2>
+            <p>Scan a UG-BLMS licence reference and check it against authorized county records.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Scan Business Licence</h3>
+          <p>Allow camera access when Chrome requests permission. Use HTTPS or localhost.</p>
+
+          <div id="qrReader" class="qr-reader"></div>
+
+          <div class="qr-controls">
+            <button type="button" class="primary-btn" id="startQrScanner">
+              Start Camera Scanner
+            </button>
+            <button type="button" class="secondary-btn" id="stopQrScanner">
+              Stop Scanner
+            </button>
+          </div>
+
+          <p id="qrScannerStatus" class="database-status">
+            Scanner is stopped. Press Start Camera Scanner.
+          </p>
+
+          <div id="qrScanResult" class="qr-result">
+            <p>No licence scanned yet.</p>
           </div>
         </div>
       </section>
@@ -488,6 +556,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
 <script src="js/app.js"></script>
 <script src="js/db.js"></script>
 
